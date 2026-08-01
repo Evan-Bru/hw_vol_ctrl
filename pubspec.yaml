@@ -9,11 +9,28 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_volume_controller: ^2.0.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  # Gera os ícones do launcher (todas as densidades + adaptativo) a partir de
+  # UM único PNG. Só de dev: não vai pro app final.
+  flutter_launcher_icons: ^0.14.4
+
+# Configuração do ícone. Coloque o seu PNG 1024x1024 em assets/icon/app_icon.png
+# e rode:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  # Ícone adaptativo do Android (o launcher decide o recorte: círculo, gota...).
+  # O fundo é a cor abaixo; o desenho é o mesmo PNG. Deixe uma margem de
+  # segurança de ~18% nas bordas do seu ícone pra nada ser cortado.
+  min_sdk_android: 24
+  adaptive_icon_background: "#0B0F0A"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
 
 flutter:
   uses-material-design: true
